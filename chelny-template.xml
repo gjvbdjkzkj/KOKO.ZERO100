@@ -1,0 +1,121 @@
+<b:template xmlns:b="http://www.google.com/2005/gml/b">
+  <html b:lang='ar' dir='rtl'>
+    <head>
+      <meta charset="UTF-8"/>
+      <title><data:blog.pageTitle/></title>
+      <meta content='width=device-width, initial-scale=1' name='viewport'/>
+      <b:skin><![CDATA[
+        body { font-family: 'Segoe UI', Tahoma; background: #f3f2f7; margin: 0; padding: 0; color: #333; }
+        header { background: linear-gradient(120deg, #7b6cf6, #5a50d9); color: white; text-align: center; padding: 30px 20px; }
+        header h1 { margin: 0; font-size: 30px; }
+        header p { margin-top: 10px; font-size: 16px; }
+        nav { background: #fff; padding: 10px 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        nav a { margin: 0 10px; text-decoration: none; color: #5a50d9; font-weight: bold; cursor: pointer; }
+        section { padding: 20px; max-width: 800px; margin: auto; }
+        h2 { color: #5a50d9; margin-top: 30px; }
+        .card { background: white; padding: 15px; border-radius: 12px; margin: 10px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        button { background-color: #f04e5e; color: white; border: none; padding: 12px 20px; font-size: 16px; cursor: pointer; border-radius: 8px; margin-top: 10px; }
+        textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc; margin-top: 10px; }
+        .auth { background-color: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: 30px auto; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+        .auth input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
+        footer { text-align: center; padding: 15px; background: #ddd; margin-top: 40px; }
+        .hidden { display: none; }
+      ]]></b:skin>
+    </head>
+    <body>
+      <b:section id="main" class="main" showaddelement="no">
+        <b:widget id="Header1" type="Header" version="2"/>
+        <b:widget id="Blog1" type="Blog" title="Blog Posts" version="2">
+          <b:includable id="main">
+            <header>
+              <h1>🧠 شيّلني من دماغك</h1>
+              <p>بداية جديدة تستاهلها</p>
+            </header>
+            <nav>
+              <a onclick="showSection('plan')">الخطة</a>
+              <a onclick="showSection('panic')">زر الطوارئ</a>
+              <a onclick="showSection('library')">مكتبة</a>
+              <a onclick="showSection('album')">ألبوم</a>
+              <a onclick="showSection('community')">مجتمع</a>
+            </nav>
+            <div class="auth">
+              <h2>🔐 تسجيل الدخول / إنشاء حساب</h2>
+              <input type="text" id="username" placeholder="اسم المستخدم"/>
+              <input type="password" id="password" placeholder="كلمة المرور"/>
+              <button onclick="login()">دخول</button>
+            </div>
+            <section id="plan" class="hidden">
+              <h2>📅 خطة الانفصال الذكي</h2>
+              <div class="card">اليوم 1: اكتب رسالة وداع لن ترسلها أبدًا.</div>
+              <div class="card">اليوم 2: احذف كل الصور من جهازك.</div>
+              <div class="card">اليوم 3: جرب نشاط جديد لأول مرة.</div>
+              <div class="card">اليوم 4: رتب غرفتك، خلّيك مشغول.</div>
+              <div class="card">اليوم 5: ابعد عن الأماكن اللي كنتوا بتروحوها سوا.</div>
+              <div class="card">اليوم 6: اقضي وقت مع أصدقاءك.</div>
+              <div class="card">اليوم 7: دوّن تقدمك.</div>
+            </section>
+            <section id="panic" class="hidden">
+              <h2>🚨 زر "لما أضعف"</h2>
+              <p>تحس إنك بتضعف؟ اضغط الزر ده وافتكر ليه بدأت.</p>
+              <button onclick="alert('إنت أقوى من كده! اللي راح ما يستاهلكش.')">شيّلني من دماغك 💔</button>
+            </section>
+            <section id="library" class="hidden">
+              <h2>📚 مكتبة النسيان</h2>
+              <div class="card">🎧 بودكاست: كيف تتجاوز شخص ما؟</div>
+              <div class="card">📖 مقال: التعلّق مش حب، افهم الفرق.</div>
+              <div class="card">🎬 فيديو: التغيير يبدأ من قرار.</div>
+              <div class="card">📕 كتاب: وداعًا أيها الماضي – خطوات عملية للنسيان.</div>
+            </section>
+            <section id="album" class="hidden">
+              <h2>📁 ألبوم الوداع</h2>
+              <p>اكتب هنا الذكريات أو الرسائل اللي تودّعها. لا أحد يراها غيرك.</p>
+              <textarea id="memoryBox" rows="6" placeholder="اكتب هنا..." oninput="saveMemory()"></textarea>
+            </section>
+            <section id="community" class="hidden">
+              <h2>🌍 مجتمع "ما أرجعش"</h2>
+              <div class="card">"كنت تعبان جدًا في البداية.. دلوقتي بقيت بضحك وأنا بفكر في غبائي." – مجهول</div>
+              <div class="card">"كل يوم بعد البلوك، كنت بحس إني باسترجع نفسي." – زهرة</div>
+              <div class="card">"الحب الحقيقي يبدأ من حب النفس، مش من استجداء اهتمام." – كريم</div>
+            </section>
+            <footer>
+              &copy; 2025 موقع شيّلني من دماغك – تصميم بحُب ♥
+            </footer>
+            <script>
+              function login() {
+                const user = document.getElementById('username').value;
+                const pass = document.getElementById('password').value;
+                if (user && pass) {
+                  localStorage.setItem('user', user);
+                  alert('تم تسجيل الدخول كـ ' + user);
+                } else {
+                  alert('من فضلك ادخل البيانات كاملة.');
+                }
+              }
+
+              function saveMemory() {
+                const content = document.getElementById('memoryBox').value;
+                localStorage.setItem('memories', content);
+              }
+
+              function showSection(id) {
+                const sections = document.querySelectorAll('section');
+                sections.forEach(sec => {
+                  if (sec.id === id) {
+                    sec.classList.remove('hidden');
+                  } else {
+                    sec.classList.add('hidden');
+                  }
+                });
+              }
+
+              window.onload = () => {
+                const saved = localStorage.getItem('memories');
+                if (saved) document.getElementById('memoryBox').value = saved;
+              }
+            </script>
+          </b:includable>
+        </b:widget>
+      </b:section>
+    </body>
+  </html>
+</b:template>
