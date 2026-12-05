@@ -1,121 +1,384 @@
-<b:template xmlns:b="http://www.google.com/2005/gml/b">
-  <html b:lang='ar' dir='rtl'>
-    <head>
-      <meta charset="UTF-8"/>
-      <title><data:blog.pageTitle/></title>
-      <meta content='width=device-width, initial-scale=1' name='viewport'/>
-      <b:skin><![CDATA[
-        body { font-family: 'Segoe UI', Tahoma; background: #f3f2f7; margin: 0; padding: 0; color: #333; }
-        header { background: linear-gradient(120deg, #7b6cf6, #5a50d9); color: white; text-align: center; padding: 30px 20px; }
-        header h1 { margin: 0; font-size: 30px; }
-        header p { margin-top: 10px; font-size: 16px; }
-        nav { background: #fff; padding: 10px 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        nav a { margin: 0 10px; text-decoration: none; color: #5a50d9; font-weight: bold; cursor: pointer; }
-        section { padding: 20px; max-width: 800px; margin: auto; }
-        h2 { color: #5a50d9; margin-top: 30px; }
-        .card { background: white; padding: 15px; border-radius: 12px; margin: 10px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-        button { background-color: #f04e5e; color: white; border: none; padding: 12px 20px; font-size: 16px; cursor: pointer; border-radius: 8px; margin-top: 10px; }
-        textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc; margin-top: 10px; }
-        .auth { background-color: white; padding: 20px; border-radius: 10px; max-width: 400px; margin: 30px auto; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-        .auth input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; }
-        footer { text-align: center; padding: 15px; background: #ddd; margin-top: 40px; }
-        .hidden { display: none; }
-      ]]></b:skin>
-    </head>
-    <body>
-      <b:section id="main" class="main" showaddelement="no">
-        <b:widget id="Header1" type="Header" version="2"/>
-        <b:widget id="Blog1" type="Blog" title="Blog Posts" version="2">
-          <b:includable id="main">
-            <header>
-              <h1>🧠 شيّلني من دماغك</h1>
-              <p>بداية جديدة تستاهلها</p>
-            </header>
-            <nav>
-              <a onclick="showSection('plan')">الخطة</a>
-              <a onclick="showSection('panic')">زر الطوارئ</a>
-              <a onclick="showSection('library')">مكتبة</a>
-              <a onclick="showSection('album')">ألبوم</a>
-              <a onclick="showSection('community')">مجتمع</a>
-            </nav>
-            <div class="auth">
-              <h2>🔐 تسجيل الدخول / إنشاء حساب</h2>
-              <input type="text" id="username" placeholder="اسم المستخدم"/>
-              <input type="password" id="password" placeholder="كلمة المرور"/>
-              <button onclick="login()">دخول</button>
-            </div>
-            <section id="plan" class="hidden">
-              <h2>📅 خطة الانفصال الذكي</h2>
-              <div class="card">اليوم 1: اكتب رسالة وداع لن ترسلها أبدًا.</div>
-              <div class="card">اليوم 2: احذف كل الصور من جهازك.</div>
-              <div class="card">اليوم 3: جرب نشاط جديد لأول مرة.</div>
-              <div class="card">اليوم 4: رتب غرفتك، خلّيك مشغول.</div>
-              <div class="card">اليوم 5: ابعد عن الأماكن اللي كنتوا بتروحوها سوا.</div>
-              <div class="card">اليوم 6: اقضي وقت مع أصدقاءك.</div>
-              <div class="card">اليوم 7: دوّن تقدمك.</div>
-            </section>
-            <section id="panic" class="hidden">
-              <h2>🚨 زر "لما أضعف"</h2>
-              <p>تحس إنك بتضعف؟ اضغط الزر ده وافتكر ليه بدأت.</p>
-              <button onclick="alert('إنت أقوى من كده! اللي راح ما يستاهلكش.')">شيّلني من دماغك 💔</button>
-            </section>
-            <section id="library" class="hidden">
-              <h2>📚 مكتبة النسيان</h2>
-              <div class="card">🎧 بودكاست: كيف تتجاوز شخص ما؟</div>
-              <div class="card">📖 مقال: التعلّق مش حب، افهم الفرق.</div>
-              <div class="card">🎬 فيديو: التغيير يبدأ من قرار.</div>
-              <div class="card">📕 كتاب: وداعًا أيها الماضي – خطوات عملية للنسيان.</div>
-            </section>
-            <section id="album" class="hidden">
-              <h2>📁 ألبوم الوداع</h2>
-              <p>اكتب هنا الذكريات أو الرسائل اللي تودّعها. لا أحد يراها غيرك.</p>
-              <textarea id="memoryBox" rows="6" placeholder="اكتب هنا..." oninput="saveMemory()"></textarea>
-            </section>
-            <section id="community" class="hidden">
-              <h2>🌍 مجتمع "ما أرجعش"</h2>
-              <div class="card">"كنت تعبان جدًا في البداية.. دلوقتي بقيت بضحك وأنا بفكر في غبائي." – مجهول</div>
-              <div class="card">"كل يوم بعد البلوك، كنت بحس إني باسترجع نفسي." – زهرة</div>
-              <div class="card">"الحب الحقيقي يبدأ من حب النفس، مش من استجداء اهتمام." – كريم</div>
-            </section>
-            <footer>
-              &copy; 2025 موقع شيّلني من دماغك – تصميم بحُب ♥
-            </footer>
-            <script>
-              function login() {
-                const user = document.getElementById('username').value;
-                const pass = document.getElementById('password').value;
-                if (user && pass) {
-                  localStorage.setItem('user', user);
-                  alert('تم تسجيل الدخول كـ ' + user);
-                } else {
-                  alert('من فضلك ادخل البيانات كاملة.');
-                }
-              }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستخرج بيانات التحويل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--muted:#6b7794;--line:#e2e7f2;--bg:#e9edf6;--field:#f2f5fb;--primary:#4338ca;--ok:#0d9f6e;--bad:#e11d48}
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;color:var(--ink);padding:16px 14px 40px;display:flex;justify-content:center;background:linear-gradient(180deg,#dfe5f6 0,#edf0f7 280px,#edf0f7 100%);min-height:100vh}
+.wrap{width:100%;max-width:620px}
+svg.i{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:12px;padding:9px 14px;font-weight:700;font-size:.84rem;background:var(--primary);color:#fff;transition:.15s}
+.btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.soft{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.danger{background:#fff;color:var(--bad);border-color:#f9c9d4}
+.btn.danger.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.ic{width:36px;height:36px;padding:0;border-radius:10px}
+.btn.done{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
-              function saveMemory() {
-                const content = document.getElementById('memoryBox').value;
-                localStorage.setItem('memories', content);
-              }
+.bar{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:18px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 24px rgba(40,50,110,.10)}
+.bar-top{display:flex;align-items:center;gap:10px}
+.bar h1{flex:1;margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 4px #fde2e8}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 4px #d3f4e6}
+.acts{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.acts .btn{flex:1}
+.acts .btn.ic{flex:0 0 auto;width:40px;height:auto}
+.panel{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.panel.open{display:block}
+.panel p{margin:0 0 7px;font-size:.78rem;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+.row input{flex:1;min-width:150px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);font-size:.85rem;font-weight:700;direction:ltr;text-align:left;font-family:monospace}
 
-              function showSection(id) {
-                const sections = document.querySelectorAll('section');
-                sections.forEach(sec => {
-                  if (sec.id === id) {
-                    sec.classList.remove('hidden');
-                  } else {
-                    sec.classList.add('hidden');
-                  }
-                });
-              }
+.drop{display:flex;align-items:center;gap:14px;border:2px dashed #b9c3e6;border-radius:18px;padding:16px 18px;cursor:pointer;margin-bottom:12px;background:rgba(255,255,255,.6);transition:.15s}
+.drop:hover,.drop.over{border-color:var(--primary);background:#fff}
+.drop .ic{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6366f1,#4338ca);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.drop .ic svg{width:22px;height:22px}
+.drop strong{display:block;font-size:.95rem}
+.drop span{font-size:.78rem;color:var(--muted)}
+.queue{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(40,50,110,.07)}
+.queue.show{display:flex}
+.thumbs{display:flex;gap:7px;flex-wrap:wrap;flex:1}
+.thumb{position:relative}
+.thumb img{width:42px;height:42px;object-fit:cover;border-radius:10px;display:block;box-shadow:0 0 0 1px var(--line)}
+.thumb button{position:absolute;top:-6px;left:-6px;width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:var(--bad);color:#fff;font-size:11px;line-height:13px;padding:0}
+.status{display:none;padding:10px 14px;border-radius:14px;margin-bottom:12px;font-size:.82rem;font-weight:700;white-space:pre-line;background:#e6ecff;color:#2f3ea8}
+.status.error{background:#ffe5ea;color:#a3123a}
+.status.ok{background:#dcf7ea;color:#0a7a52}
 
-              window.onload = () => {
-                const saved = localStorage.getItem('memories');
-                if (saved) document.getElementById('memoryBox').value = saved;
-              }
-            </script>
-          </b:includable>
-        </b:widget>
-      </b:section>
-    </body>
-  </html>
-</b:template>
+.list{display:flex;flex-direction:column;gap:16px}
+.res{--ac:#4338ca;position:relative;background:#fff;border-radius:20px;border-top:5px solid var(--ac);padding:12px 14px 14px;box-shadow:0 10px 28px rgba(40,50,110,.10),0 1px 2px rgba(40,50,110,.06)}
+.meta{display:flex;align-items:center;gap:10px}
+.num{min-width:30px;height:26px;padding:0 9px;border-radius:9px;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,#fff)}
+.meta span{flex:1;font-size:.78rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.del{border:none;background:none;color:#b6bed3;padding:4px;display:grid;border-radius:8px}
+.del:hover{color:var(--bad);background:#ffe5ea}
+.usedbtn{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #d3d9e8;background:#fff;color:var(--muted);border-radius:999px;padding:2px 10px 2px 8px;font-size:.74rem;font-weight:700;transition:.15s}
+.usedbtn:hover{border-color:var(--ok);color:var(--ok)}
+.usedbtn svg{width:13px;height:13px}
+.cpboth{width:28px;height:26px;border:1.5px solid #d3d9e8;background:#fff;color:var(--muted);border-radius:9px;display:grid;place-items:center;padding:0;flex-shrink:0}
+.cpboth:hover{border-color:var(--ac);color:var(--ac)}
+.cpboth svg{width:14px;height:14px}
+.cpboth.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.meta span{min-width:0}
+.res.used{background:#eff1f6;box-shadow:none;border-top-color:#c3cad9}
+.res.used .usedbtn{background:var(--ok);border-color:var(--ok);color:#fff}
+.res.used .num,.res.used .meta span{opacity:.55}
+.res.used .tag,.res.used .f{opacity:.5}
+.perf{position:relative;height:0;border-top:2px dashed #dbe1ef;margin:12px -14px}
+.perf::before,.perf::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:#edf0f7}
+.perf::before{right:-9px}.perf::after{left:-9px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:800;color:var(--ac);background:color-mix(in srgb,var(--ac) 11%,#fff);border-radius:999px;padding:2px 11px;margin-bottom:8px}
+.f{display:flex;align-items:center;gap:8px;background:var(--field);border:1.5px solid transparent;border-radius:14px;padding:4px 5px 4px 10px;margin-bottom:8px}
+.f:last-child{margin-bottom:0}
+.f:focus-within{background:#fff;border-color:var(--ac)}
+.f > svg{color:#9aa5c4}
+.f textarea,.f input{flex:1;min-width:0;border:none;background:none;padding:6px 2px;font-size:1rem;font-weight:700;color:var(--ink);outline:none}
+.f textarea{height:34px;min-height:34px;resize:none;line-height:1.5;overflow:hidden;overflow-wrap:anywhere}
+.f input{font-size:1.06rem;letter-spacing:.6px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums;height:34px}
+.f .btn.ic{background:color-mix(in srgb,var(--ac) 13%,#fff);color:var(--ac);width:34px;height:34px;flex-shrink:0}
+.f .btn.ic:hover{background:var(--ac);color:#fff;filter:none}
+.f .btn.ic.done{color:#fff!important}
+.empty{text-align:center;padding:34px 16px;color:#98a2c0;font-weight:700;font-size:.92rem}
+/* شريط رأس المربع */
+.num{background:var(--ac);color:#fff;box-shadow:0 3px 8px color-mix(in srgb,var(--ac) 38%,transparent)}
+.meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ac);margin-inline-end:7px;vertical-align:middle}
+.usedbtn,.cpboth{height:26px;background:color-mix(in srgb,var(--ac) 12%,#fff);border-color:transparent;color:var(--ac);transition:.15s}
+.usedbtn:hover,.cpboth:hover{background:var(--ac);border-color:transparent;color:#fff}
+.res.used .usedbtn{background:linear-gradient(135deg,#10b981,#0d9f6e);color:#fff;box-shadow:0 3px 8px rgba(13,159,110,.35)}
+.cpboth.done{background:var(--ok);color:#fff}
+.del{width:26px;height:26px;padding:0;place-items:center;border-radius:50%;background:#fff1f3;color:#e11d48}
+.del:hover{background:var(--bad);color:#fff}
+.del svg{width:14px;height:14px}
+.meta{gap:7px}
+.meta span{color:#000;font-weight:800;font-style:italic}
+.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.74rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar">
+  <div class="bar-top">
+    <h1>مستخرج بيانات التحويل</h1>
+    <span id="dot" class="dot" title="حالة الـ API"></span>
+  </div>
+  <div class="acts">
+    <button class="btn" id="copyAllBtn" onclick="copyAll(this)"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>نسخ الكل</button>
+    <button class="btn danger" id="delAllBtn" onclick="deleteAll(this)"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg><span>حذف الكل</span></button>
+    <button class="btn soft ic" title="مفتاح الـ API" onclick="toggleKeyPanel()"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M16 7l3 3"/></svg></button>
+  </div>
+  <div id="keyPanel" class="panel">
+    <p>المفتاح الحالي (المدمج في الكود أو المحفوظ):</p>
+    <div class="row">
+      <input type="password" id="keyInput" readonly>
+      <button class="btn soft" id="eyeBtn" onclick="toggleKey()">إظهار</button>
+      <button class="btn" onclick="copyKey(this)">نسخ</button>
+    </div>
+    <p>تغيير المفتاح (يُختبر أولاً ولا يُستبدل القديم إلا لو نجح):</p>
+    <div class="row">
+      <input type="text" id="newApiInput" placeholder="الصق مفتاح API الجديد">
+      <button class="btn" id="saveApiBtn" onclick="verifyAndSaveNewApi()">اختبار وحفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="drop" id="dropZone" onclick="fileInput.click()">
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+  <div><strong>أضف صور التحويلات</strong><span>اضغط للاختيار، أو اسحب الصور، أو الصقها</span></div>
+</div>
+
+<div class="queue" id="queue">
+  <div class="thumbs" id="thumbs"></div>
+  <button class="btn soft" id="clearBtn" onclick="clearQueue()">إفراغ</button>
+  <button class="btn" id="extractBtn" onclick="runExtraction()">تحويل إلى كلام (<span id="queueCount">0</span>)</button>
+</div>
+
+<div class="status" id="statusBox"></div>
+<div class="list" id="resultsList"></div>
+
+</div>
+
+<script>
+const EMBEDDED_API_KEY = '';
+const MODEL_NAME = 'gemini-3.5-flash-lite';
+const STORAGE_KEY = 'kyrillos_transfer_api_key_v1';
+const STORAGE_CARDS = 'kyrillos_transfer_cards_v1';
+const PALETTE = ['#4338ca','#0d9488','#d97706','#e11d48','#7c3aed'];
+const COPY_ICON = '<svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+const CHECK_ICON = '<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+const $ = id => document.getElementById(id);
+const fileInput = $('fileInput'), dropZone = $('dropZone');
+let queue = [], cards = [];
+
+/* ---------- المفتاح ---------- */
+function getActiveApiKey(){ return (localStorage.getItem(STORAGE_KEY) || '').trim() || (EMBEDDED_API_KEY || '').trim(); }
+function updateApiDot(){ $('dot').className = 'dot' + (getActiveApiKey() ? ' ok' : ''); }
+function toggleKeyPanel(){
+  const p = $('keyPanel'); p.classList.toggle('open');
+  if(p.classList.contains('open')){ $('keyInput').value = getActiveApiKey() || 'لا يوجد مفتاح'; $('keyInput').type = 'password'; $('eyeBtn').textContent = 'إظهار'; }
+}
+function toggleKey(){
+  const i = $('keyInput'), show = i.type === 'password';
+  i.type = show ? 'text' : 'password'; $('eyeBtn').textContent = show ? 'إخفاء' : 'إظهار';
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }
+  catch(_){
+    const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+    let ok = false; try{ ok = document.execCommand('copy'); }catch(_){}
+    a.remove(); return ok;
+  }
+}
+function flash(btn){
+  const prev = btn.innerHTML;
+  btn.innerHTML = CHECK_ICON + (btn.classList.contains('ic') || btn.classList.contains('cpboth') ? '' : 'تم النسخ');
+  btn.classList.add('done');
+  setTimeout(() => { btn.innerHTML = prev; btn.classList.remove('done'); }, 1200);
+}
+async function copyKey(btn){
+  const k = getActiveApiKey();
+  if(!k) return showStatus('لا يوجد مفتاح API لنسخه.', 'error');
+  if(await copyText(k)) flash(btn);
+}
+async function testApiKey(key){
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(key)}`;
+  const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({contents:[{parts:[{text:'OK'}]}], generationConfig:{temperature:0, maxOutputTokens:5}})});
+  const data = await res.json().catch(() => ({}));
+  if(!res.ok) throw new Error(data.error?.message || 'المفتاح غير صالح أو لا يعمل');
+}
+async function verifyAndSaveNewApi(){
+  const newKey = $('newApiInput').value.trim(), btn = $('saveApiBtn');
+  if(!newKey) return showStatus('أدخل مفتاح API الجديد أولاً.', 'error');
+  btn.disabled = true; showStatus('جاري اختبار المفتاح الجديد...');
+  try{
+    await testApiKey(newKey);
+    localStorage.setItem(STORAGE_KEY, newKey);
+    $('newApiInput').value = ''; $('keyInput').value = newKey; updateApiDot();
+    showStatus('تم التأكد من المفتاح الجديد وحفظه.', 'ok');
+  }catch(err){
+    showStatus('لم يتغير المفتاح القديم لأن الجديد فشل في الاختبار:\n' + (err.message || err), 'error');
+  }finally{ btn.disabled = false; }
+}
+
+/* ---------- الحالة والتخزين ---------- */
+function showStatus(text, type){
+  const b = $('statusBox'); b.style.display = 'block';
+  b.className = 'status' + (type ? ' ' + type : ''); b.textContent = text;
+}
+function loadCards(){
+  try{ cards = JSON.parse(localStorage.getItem(STORAGE_CARDS) || '[]'); if(!Array.isArray(cards)) cards = []; }catch(_){ cards = []; }
+}
+function saveCards(){ try{ localStorage.setItem(STORAGE_CARDS, JSON.stringify(cards)); }catch(_){} }
+
+/* ---------- الصور ---------- */
+fileInput.addEventListener('change', e => { addToQueue([...e.target.files]); fileInput.value = ''; });
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('over'); addToQueue([...e.dataTransfer.files]); });
+document.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])]; if(f.length) addToQueue(f); });
+function addToQueue(files){ queue = queue.concat(files.filter(f => f.type && f.type.startsWith('image/'))); renderQueue(); }
+function removeFromQueue(i){ queue.splice(i, 1); renderQueue(); }
+function clearQueue(){ queue = []; renderQueue(); }
+function renderQueue(){
+  $('queueCount').textContent = queue.length;
+  $('queue').classList.toggle('show', queue.length > 0);
+  const t = $('thumbs'); t.innerHTML = '';
+  queue.forEach((file, i) => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    const img = document.createElement('img'); img.src = URL.createObjectURL(file); img.title = file.name;
+    img.onload = () => URL.revokeObjectURL(img.src);
+    const x = document.createElement('button'); x.textContent = '×'; x.onclick = () => removeFromQueue(i);
+    d.append(img, x); t.appendChild(d);
+  });
+}
+function fileToOptimizedBase64(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1280; let w = img.width, h = img.height;
+        if(w > max || h > max){ if(w >= h){ h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve({mimeType:'image/jpeg', base64: c.toDataURL('image/jpeg', 0.85).split(',')[1] || ''});
+      };
+      img.onerror = () => resolve({mimeType: file.type || 'image/jpeg', base64: String(reader.result || '').split(',')[1] || ''});
+      img.src = String(reader.result || '');
+    };
+    reader.onerror = () => reject(new Error('تعذر قراءة الصورة: ' + file.name));
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- الاستخراج (نقل حرفي بدون تخمين) ---------- */
+const PROMPT = [
+  'مهمة نقل حرفي صارمة بدون أي تخمين أو تأليف:',
+  '1) ممنوع منعاً باتاً إضافة أو اختراع أو استكمال أو تغيير أي حرف أو نجمة (*) أو نقطة أو فاصلة أو مسافة أو رقم من عندك.',
+  '2) انقل الأسماء والأرقام حرفياً كما هي مكتوبة في الصورة بالضبط (بكل النجوم والنقاط والفواصل والمسافات والترتيب كما هو).',
+  '3) إذا لم يكن الاسم أو الرقم واضحاً أو غير موجود، اترك قيمته نصاً فارغاً "" ولا تخمن أبداً.',
+  '4) إذا كان في الصورة قسم "من" وقسم "إلى": ضع اسم ورقم "من" في fromName وfromPhone، واسم ورقم "إلى" في toName وtoPhone. وإذا كان في الصورة اسم ورقم واحد فقط، ضعهما في toName وtoPhone واترك fromName وfromPhone فارغين "".',
+  '5) تجاهل تماماً المبلغ والرسوم والتاريخ والوقت ورقم العملية وحالة العملية وأي نصوص أخرى.',
+  'أعد JSON فقط بالشكل التالي بدون أي كلام إضافي: {"fromName":"","fromPhone":"","toName":"","toPhone":""}'
+].join('\n');
+const str = v => typeof v === 'string' ? v : '';
+
+async function extractSingleImage(apiKey, file){
+  const {mimeType, base64} = await fileToOptimizedBase64(file);
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      contents:[{parts:[{text: PROMPT}, {inlineData:{mimeType, data: base64}}]}],
+      generationConfig:{temperature:0, responseMimeType:'application/json'}
+    })});
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error?.message || 'فشل استخراج الصورة');
+  const txt = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+  const p = JSON.parse(txt.replace(/```json|```/gi, '').trim());
+  return {fromName:str(p.fromName), fromPhone:str(p.fromPhone), name:str(p.toName), phone:str(p.toPhone)};
+}
+
+async function runExtraction(){
+  const apiKey = getActiveApiKey();
+  if(!apiKey) return showStatus('أضف مفتاح API أولاً.', 'error');
+  if(!queue.length) return showStatus('أضف صورة واحدة على الأقل أولاً.', 'error');
+  $('extractBtn').disabled = $('clearBtn').disabled = true;
+  const batch = [...queue], stamp = Date.now();
+  showStatus(`جاري استخراج ${batch.length} صورة...`);
+  const results = await Promise.allSettled(batch.map(async (file, i) => {
+    const item = await extractSingleImage(apiKey, file);
+    cards.push({id: stamp + '_' + i + '_' + Math.random().toString(36).slice(2, 7), t: stamp + i, fileName: file.name, ...item});
+    saveCards(); renderCards();
+  }));
+  queue = batch.filter((_, i) => results[i].status === 'rejected');
+  renderQueue();
+  const failed = results.filter(r => r.status === 'rejected');
+  if(failed.length) showStatus(`تم استخراج ${batch.length - failed.length} وفشلت ${failed.length} (تركتها في القائمة لإعادة المحاولة):\n` + (failed[0].reason?.message || failed[0].reason), 'error');
+  else showStatus(`✅ تم استخراج ${batch.length} صورة وحفظها تلقائياً.`, 'ok');
+  $('extractBtn').disabled = $('clearBtn').disabled = false;
+}
+
+/* ---------- النتائج ---------- */
+const cardTime = c => c.t || parseInt(c.id) || 0;
+const sortedCards = () => [...cards].sort((a, b) => cardTime(b) - cardTime(a));
+const fmtTime = ts => new Date(ts).toLocaleString('ar-EG-u-nu-latn', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit'});
+function autoResize(el){ el.style.height = 'auto'; el.style.height = Math.max(34, el.scrollHeight) + 'px'; }
+function updateCardField(id, field, value){ const c = cards.find(x => x.id === id); if(c){ c[field] = value; saveCards(); } }
+async function copyCard(btn, id){
+  const c = cards.find(x => x.id === id); if(!c) return;
+  const blocks = [];
+  if(c.fromName || c.fromPhone) blocks.push(c.fromName + '\n' + c.fromPhone);
+  blocks.push(c.name + '\n' + c.phone);
+  if(await copyText(blocks.join('\n\n'))) flash(btn);
+}
+function toggleUsed(id){ const c = cards.find(x => x.id === id); if(c){ c.used = !c.used; saveCards(); renderCards(); } }
+function deleteCard(id){ cards = cards.filter(c => c.id !== id); saveCards(); renderCards(); }
+async function copyField(btn){ if(await copyText(btn.previousElementSibling.value || '')) flash(btn); }
+function esc(s){ return String(s || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// نسخ الكل: الاسم ثم الرقم، وبين كل شخص وشخص سطر فاضي
+async function copyAll(btn){
+  const blocks = [];
+  sortedCards().forEach(c => {
+    if(c.fromName || c.fromPhone) blocks.push(c.fromName + '\n' + c.fromPhone);
+    blocks.push(c.name + '\n' + c.phone);
+  });
+  if(!blocks.length) return showStatus('لا توجد نتائج لنسخها.', 'error');
+  if(await copyText(blocks.join('\n\n'))) flash(btn);
+}
+
+let delTimer;
+function deleteAll(btn){
+  if(!cards.length) return;
+  const label = btn.querySelector('span');
+  if(!btn.classList.contains('sure')){
+    btn.classList.add('sure'); label.textContent = 'اضغط للتأكيد';
+    delTimer = setTimeout(() => { btn.classList.remove('sure'); label.textContent = 'حذف الكل'; }, 3000);
+    return;
+  }
+  clearTimeout(delTimer);
+  btn.classList.remove('sure'); label.textContent = 'حذف الكل';
+  cards = []; saveCards(); renderCards();
+  showStatus('تم حذف كل النتائج.', 'ok');
+}
+
+const USER_I = '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+const PHONE_I = '<svg class="i" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>';
+const cp = `<button class="btn ic" title="نسخ" onclick="copyField(this)">${COPY_ICON}</button>`;
+const nameF = (c, k) => `<div class="f">${USER_I}<textarea rows="1" placeholder="الاسم" oninput="updateCardField('${c.id}','${k}',this.value);autoResize(this)">${esc(c[k])}</textarea>${cp}</div>`;
+const phoneF = (c, k) => `<div class="f">${PHONE_I}<input type="text" placeholder="الرقم" value="${esc(c[k])}" oninput="updateCardField('${c.id}','${k}',this.value)">${cp}</div>`;
+const ARROW = '<svg class="i" style="width:12px;height:12px" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+
+function renderCards(){
+  $('copyAllBtn').disabled = $('delAllBtn').disabled = !cards.length;
+  const list = $('resultsList');
+  if(!cards.length){ list.innerHTML = '<div class="empty">لا توجد نتائج بعد</div>'; return; }
+  list.innerHTML = sortedCards().map((c, i) => {
+    const n = cards.length - i, both = !!(c.fromName || c.fromPhone);
+    return `<div class="res${c.used ? ' used' : ''}" style="--ac:${PALETTE[(n - 1) % PALETTE.length]}">
+      <div class="meta"><b class="num">${n}</b><span title="${esc(c.fileName)}">${fmtTime(cardTime(c))}</span>
+        <button class="usedbtn" title="تظليل المربع" onclick="toggleUsed('${c.id}')"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>${c.used ? 'تم' : 'تظليل'}</button>
+        <button class="cpboth" title="نسخ الاسم والرقم معاً" onclick="copyCard(this,'${c.id}')">${COPY_ICON}</button>
+        <button class="del" title="حذف" onclick="deleteCard('${c.id}')"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+      <div class="perf"></div>
+      ${both ? `<div class="tag">من</div>${nameF(c,'fromName')}${phoneF(c,'fromPhone')}<div class="perf"></div><div class="tag">إلى ${ARROW}</div>` : ''}
+      ${nameF(c,'name')}${phoneF(c,'phone')}
+    </div>`;
+  }).join('');
+  document.querySelectorAll('#resultsList textarea').forEach(autoResize);
+}
+
+loadCards(); updateApiDot(); renderQueue(); renderCards();
+</script>
+</body>
+</html>
